@@ -23,7 +23,7 @@ jobs:
           apt-get install -y --no-install-recommends git ca-certificates curl unzip file python3-venv \
             g++ cmake ninja-build pkg-config qt6-base-dev libavcodec-dev libavutil-dev libswscale-dev \
             libpipewire-0.3-dev libgl-dev g++-mingw-w64-x86-64-posix
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check that the tag matches the version
         if: github.ref_type == 'tag'
         run: grep -q "^project(DispV VERSION ${GITHUB_REF_NAME#v} " CMakeLists.txt
@@ -47,14 +47,14 @@ jobs:
         run: |
           scripts/build-windows.sh
           cp build-windows/dispv_tests.exe /tmp/
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: packages
           path: |
             dist/*.deb
             dist/*.zip
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows-tests
           path: /tmp/dispv_tests.exe
@@ -67,7 +67,7 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
       - name: Test on Windows
         run: |
           (cd packages && unzip -q ./*.zip)
@@ -89,8 +89,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: packages
           path: packages

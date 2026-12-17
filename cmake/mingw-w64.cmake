@@ -9,3 +9,5 @@ set(CMAKE_C_COMPILER ${MINGW_PREFIX}-gcc-posix)
 set(CMAKE_CXX_COMPILER ${MINGW_PREFIX}-g++-posix)
 set(CMAKE_RC_COMPILER ${MINGW_PREFIX}-windres)
 set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+# Qt looks for Vulkan headers; the ones for Linux would pull in the wrong C library.
+list(APPEND CMAKE_IGNORE_PATH /usr/include)
