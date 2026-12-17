@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=DispV
+Comment=Use another computer on your Wi-Fi as a second display
+Exec=dispv
+Icon=dispv
+Categories=Utility;Network;
+Keywords=screen;display;monitor;share;mirror;
+StartupWMClass=dispv
