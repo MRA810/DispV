@@ -70,7 +70,7 @@ jobs:
       - uses: actions/download-artifact@v8
       - name: Test on Windows
         run: |
-          (cd packages && unzip -q ./*.zip)
+          (cd packages && python -m zipfile -e ./*.zip .)
           cp windows-tests/dispv_tests.exe packages/DispV/
           cd packages/DispV
           ./dispv_tests.exe
